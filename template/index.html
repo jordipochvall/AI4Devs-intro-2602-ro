@@ -1,11 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reverse String</title>    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reverse String</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f0e8;
+      --surface: #ffffff;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --copy-btn: #4b5563;
+      --copy-btn-dark: #374151;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --result-color: #1e293b;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Space Mono', monospace;
+      background-color: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 1.5rem;
+      padding: 3rem 3.5rem;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 1.8rem;
+      letter-spacing: -0.02em;
+    }
+
+    .input-wrapper {
+      position: relative;
+      margin-bottom: 1.2rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 0.75rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="text"]::placeholder {
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 0.6rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-reverse {
+      background: var(--accent);
+      color: #fff;
+      margin-bottom: 1.8rem;
+    }
+
+    .btn-reverse:hover { background: var(--accent-dark); }
+
+    .result-section {
+      display: none;
+      animation: fadeIn 0.3s ease both;
+    }
+
+    .result-section.visible { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--result-color);
+      margin-bottom: 1rem;
+      word-break: break-all;
+      line-height: 1.6;
+    }
+
+    .btn-copy {
+      background: var(--copy-btn);
+      color: #fff;
+    }
+
+    .btn-copy:hover { background: var(--copy-btn-dark); }
+
+    .copy-feedback {
+      display: inline-block;
+      margin-left: 0.8rem;
+      font-size: 0.8rem;
+      color: #16a34a;
+      opacity: 0;
+      transition: opacity 0.3s;
+      vertical-align: middle;
+    }
+
+    .copy-feedback.show { opacity: 1; }
+  </style>
 </head>
 <body>
-<script src="script.js"></script>
+  <div class="card">
+    <h1>Reverse String</h1>
+
+    <div class="input-wrapper">
+      <input
+        type="text"
+        id="inputText"
+        placeholder="Hello, welcome to AI4Devs"
+      />
+    </div>
+
+    <button class="btn btn-reverse" onclick="reverseString()">
+      Reverse &#x1F504;
+    </button>
+
+    <div class="result-section" id="resultSection">
+      <p class="result-text" id="resultText"></p>
+      <button class="btn btn-copy" onclick="copyResult()">
+        Copy &#x1F4CB;
+      </button>
+      <span class="copy-feedback" id="copyFeedback">¡Copiado!</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
